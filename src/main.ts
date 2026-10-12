@@ -37,7 +37,7 @@ async function buildOne(source: string): Promise<string> {
       value
         .replaceAll(/\/\*.*?\*\//gs, "")
         .replaceAll(/\s+/g, " ")
-        .replaceAll(/\s*([{}+>~;:,])\s*/g, "$1")
+        .replaceAll(/\s*([{}+>~;:,!])\s*/g, "$1")
         .replaceAll(";}", "}")
         .replaceAll(":root,:host", ":root"),
     );
