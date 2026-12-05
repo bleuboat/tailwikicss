@@ -5,20 +5,32 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "lint": "oxlint . --fix",
-    "format": "oxfmt"
+    "format": "oxfmt",
+    "lint": "oxlint",
+    "type": "tsc -b",
+    "fix": "pnpm format && pnpm lint && pnpm type"
   },
   "dependencies": {
     "clipboard": "^2.0.11",
-    "tailwindcss": "^4.3.3"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "oxfmt": "^0.71.0",
-    "oxlint": "^1.86.0",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.1"
-  },
-  "packageManager": "pnpm@12.10.1"
+    "@babel/core": "^7.29.13",
+    "@rolldown/plugin-babel": "^0.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/babel__core": "^7.20.5",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.94.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  }
 }
