@@ -32,7 +32,7 @@ export default function App() {
   return (
     <div className="text-body flex flex-col h-[100vh] px-2 pb-2">
       <div className="w-full flex justify-between items-center">
-        <span className="text-[2rem] font-bold">Tailwiki CSS</span>
+        <h1 className="text-[2rem] font-bold">Tailwiki CSS</h1>
         <Button
           onClick={() => {
             ClipboardJS.copy(output);
@@ -44,7 +44,7 @@ export default function App() {
 
       <div className="flex-1 flex flex-wrap gap-2">
         <EditArea>
-          输入：
+          <h2>输入：</h2>
           <Textarea
             className="flex-1"
             value={input}
@@ -69,7 +69,7 @@ export default function App() {
 
         <EditArea>
           <div className="flex gap-1">
-            <span className="flex-1">输出：</span>
+            <h2 className="flex-1">输出：</h2>
             <label className="contents">
               <input
                 type="checkbox"
@@ -91,8 +91,8 @@ export default function App() {
         </EditArea>
 
         <EditArea className="gap-1 max-w-full">
-          自定义样式：
-          <nav className="flex overflow-x-auto">
+          <h2>自定义样式：</h2>
+          <div className="flex overflow-x-auto">
             {styles.map(({ name }, index) => (
               <Button
                 className={`py-1! gap-1 whitespace-nowrap ${index === currentIndex ? " bg-stone-200! hover:bg-stone-300!" : ""}`}
@@ -138,13 +138,13 @@ export default function App() {
             >
               +
             </Button>
-          </nav>
+          </div>
           {currentIndex === undefined ? (
             <>
               <Textarea
                 value=""
                 className="h-6"
-                placeholder={`不可编辑，请先${styles.length > 0 ? "选择一个样式或" : ""}点击上方按钮”+“创建新样式`}
+                placeholder={`当前不可编辑，请先${styles.length > 0 ? "选择一个样式或" : ""}点击上方按钮”+“创建新样式`}
                 readOnly
               />
               <Textarea value="" className="flex-1" placeholder="" readOnly />
