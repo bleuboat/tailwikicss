@@ -8,6 +8,7 @@ if (!(localStorage.getItem("initialized"))) {
   localStorage.setItem("source", "");
   localStorage.setItem("minify-css", "1");
   localStorage.setItem("only-css", "");
+  localStorage.setItem("styles", "[]");
 }
 
 createRoot(document.getElementById("root")!).render(

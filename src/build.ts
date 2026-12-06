@@ -1,23 +1,39 @@
 import { compileAst } from "tailwindcss";
-import tailwindcss from "./tailwind.css?raw";
-import ClipboardJS from "clipboard";
+import tailwindcss from "tailwindcss/theme.css?raw";
 import { atRule, parse, toCSS } from "./ast";
-import type { Dispatch, SetStateAction } from "react";
+
+export type style = { name: string; value: string };
 
 const CLASS = /class="(.*?)"/g;
-const TAILWIKICSS = /^\[\[module CSS tailwikicss\]\]$(.*?)^\[\[\/module\]\]$/ims;
-const DIRECTIVES = /\/\*(.*?)\*\//s;
+const TAILWIKICSS = /^\[\[module CSS tailwikicss\]\]\n(.*?)\n\[\[\/module\]\]$/ims;
+const IMPORTS = /^\/\* +import +(.+) +\*\/$/s;
 const tailwindcssTheme = parse(tailwindcss);
-new ClipboardJS("button");
 
-async function buildOne(source: string, minifyCSS: boolean, onlyCSS: boolean): Promise<string> {
-  const theme = source.match(TAILWIKICSS)?.[1].match(DIRECTIVES);
+async function buildOne(
+  source: string,
+  minifyCSS: boolean,
+  onlyCSS: boolean,
+  styles: style[],
+): Promise<string> {
+  const stylesMap = new Map(styles.map(({ name, value }) => [name, value]));
 
-  const builder = compileAst([
-    ...parse(theme?.[1] ?? ""),
-    ...tailwindcssTheme,
-    atRule("@tailwind", "utilities", []),
-  ]);
+  const imports = source
+    .match(TAILWIKICSS)?.[1] // /* import aaa bbb */ ...
+    .split("\n")[0] // /* import aaa bbb */
+    .match(IMPORTS)?.[1] // aaa bbb
+    .split(" ")
+    .filter((value) => value); // ["aaa", "bbb"]
+
+  const theme =
+    imports
+      ?.map((name) => {
+        const value = stylesMap.get(name);
+        if (value === undefined) throw new Error(`unknown style '${name}'`);
+        return parse(value);
+      })
+      ?.flat() ?? [];
+
+  const builder = compileAst([...theme, ...tailwindcssTheme, atRule("@tailwind", "utilities", [])]);
 
   const classes = new Set<string>();
   for (const match of source.matchAll(CLASS)) {
@@ -45,9 +61,9 @@ async function buildOne(source: string, minifyCSS: boolean, onlyCSS: boolean): P
 
   return css
     .then((value) =>
-      theme || value
+      imports || value
         ? `[[module CSS tailwikicss]]
-${theme ? theme[0] + (value ? "\n" : "") : ""}${value}
+${imports ? `/* import ${imports.join(" ")} */${value ? "\n" : ""}` : ""}${value}
 [[/module]]`
         : "",
     )
@@ -62,19 +78,17 @@ export async function build(
   input: string,
   minifyCSS: boolean,
   onlyCSS: boolean,
-  setOutput: Dispatch<SetStateAction<string>>,
-): Promise<void> {
+  styles: style[],
+): Promise<string> {
   const contents = input.split("\n====\n");
   const compiled = await Promise.all(
-    contents.map((source) => buildOne(source, minifyCSS, onlyCSS)),
+    contents.map((source) => buildOne(source, minifyCSS, onlyCSS, styles)),
   ).catch((e: Error) => [`${e.name}: ${e.message}`]);
-  setOutput(compiled.join("\n====\n"));
+  const output = compiled.join("\n====\n");
+  if (onlyCSS || styles.length === 0) return output;
+  return `${output}
+
+[[div style="display:none" tailwikicss-data]]
+[[code]]${JSON.stringify(styles.map(({name, value}) => [name, value]))}[[/code]]
+[[/div]]`
 }
-
-// let timer: ReturnType<typeof setTimeout> | undefined;
-
-// input.addEventListener("input", () => {
-//   localStorage.setItem("source", input.value);
-//   clearTimeout(timer);
-//   timer = setTimeout(build, 100);
-// });

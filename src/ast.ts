@@ -1,5 +1,6 @@
 const BACKSLASH = 0x5c;
 const SLASH = 0x2f;
+const ASTERISK = 0x2a
 const DOUBLE_QUOTE = 0x22;
 const SINGLE_QUOTE = 0x27;
 const COLON = 0x3a;
@@ -162,11 +163,11 @@ export function parse(input: string): AstNode[] {
     if (currentChar === BACKSLASH) {
       buffer += input.slice(i, i + 2);
       i += 1;
-    } else if (currentChar === SLASH && input.charCodeAt(i + 1) === DASH) {
+    } else if (currentChar === SLASH && input.charCodeAt(i + 1) === ASTERISK) {
       for (let j = i + 2; j < input.length; j++) {
         peekChar = input.charCodeAt(j);
 
-        if (peekChar === DASH && input.charCodeAt(j + 1) === SLASH) {
+        if (peekChar === ASTERISK && input.charCodeAt(j + 1) === SLASH) {
           i = j + 1;
           break;
         }
@@ -207,11 +208,11 @@ export function parse(input: string): AstNode[] {
           j += 1;
         } else if (peekChar === SINGLE_QUOTE || peekChar === DOUBLE_QUOTE) {
           j = parseString(input, j, peekChar);
-        } else if (peekChar === SLASH && input.charCodeAt(j + 1) === DASH) {
+        } else if (peekChar === SLASH && input.charCodeAt(j + 1) === ASTERISK) {
           for (let k = j + 2; k < input.length; k++) {
             peekChar = input.charCodeAt(k);
 
-            if (peekChar === DASH && input.charCodeAt(k + 1) === SLASH) {
+            if (peekChar === ASTERISK && input.charCodeAt(k + 1) === SLASH) {
               j = k + 1;
               break;
             }
