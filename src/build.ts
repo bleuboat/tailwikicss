@@ -89,6 +89,6 @@ export async function build(
   return `${output}
 
 [[div style="display:none" tailwikicss-data]]
-[[code]]${JSON.stringify(styles.map(({ name, value }) => [name, value]))}[[/code]]
+[[code]]${JSON.stringify(styles.map(({ name, value }) => `${name} ${value}`))}[[/code]]
 [[/div]]`;
 }

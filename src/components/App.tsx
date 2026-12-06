@@ -52,8 +52,13 @@ export default function App() {
               let newInput = e.target.value;
               const dataJson = newInput.match(DATA_REGEX);
               if (dataJson) {
-                const data: [string, string][] = JSON.parse(dataJson[1]);
-                setStyles(data.map(([name, value]) => ({ name, value })));
+                const data: string[] = JSON.parse(dataJson[1]);
+                setStyles(
+                  data.map((style) => {
+                    const [name, ...value] = style.split(" ");
+                    return { name, value: value.join(" ") };
+                  }),
+                );
                 newInput = newInput.replace(DATA_REGEX, "");
               }
               setInput(newInput);
