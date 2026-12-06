@@ -1,6 +1,6 @@
 const BACKSLASH = 0x5c;
 const SLASH = 0x2f;
-const ASTERISK = 0x2a
+const ASTERISK = 0x2a;
 const DOUBLE_QUOTE = 0x22;
 const SINGLE_QUOTE = 0x27;
 const COLON = 0x3a;

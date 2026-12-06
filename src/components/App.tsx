@@ -152,7 +152,7 @@ export default function App() {
                 placeholder="样式名称"
                 onChange={(e) => {
                   const newStyles = styles.map(({ name, value }) => ({ name, value }));
-                  newStyles[currentIndex].name = e.target.value;
+                  newStyles[currentIndex].name = e.target.value.replaceAll(/\s/g, "");
                   setStyles(newStyles);
                 }}
               />

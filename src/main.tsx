@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import App from "./components/App.tsx";
 import "./style.css";
 
-if (!(localStorage.getItem("initialized"))) {
+if (!localStorage.getItem("initialized")) {
   localStorage.setItem("initialized", "1");
   localStorage.setItem("source", "");
   localStorage.setItem("minify-css", "1");
