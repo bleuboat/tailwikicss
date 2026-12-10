@@ -1,6 +1,7 @@
 import { compileAst } from "tailwindcss";
 import tailwindcss from "tailwindcss/theme.css?raw";
 import { atRule, parse, toCSS } from "./ast";
+import { minify } from "./minify";
 
 export type style = { name: string; value: string };
 
@@ -33,7 +34,11 @@ async function buildOne(
       })
       ?.flat() ?? [];
 
-  const builder = compileAst([...theme, ...tailwindcssTheme, atRule("@tailwind", "utilities", [])]);
+  const builderPromise = compileAst([
+    ...theme,
+    ...tailwindcssTheme,
+    atRule("@tailwind", "utilities", []),
+  ]);
 
   const classes = new Set<string>();
   for (const match of source.matchAll(CLASS)) {
@@ -42,36 +47,28 @@ async function buildOne(
     }
   }
 
-  let css = builder.then((value) => toCSS(value.build([...classes])));
+  const builder = await builderPromise;
 
-  if (minifyCSS) {
-    css = css.then((value) =>
-      value
-        .replaceAll(/\/\*.*?\*\//gs, "")
-        .replaceAll(/\s+/g, " ")
-        .replaceAll(/\s*([{}+>~;:,!])\s*/g, "$1")
-        .replaceAll(";}", "}")
-        .replaceAll(":root,:host", ":root"),
-    );
-  }
+  let css = toCSS(builder.build([...classes])).replace(":root, :host", ":root");
 
-  css = css.then((value) => value.trim());
+  if (minifyCSS) css = minify(css);
+
+  css = css.trim();
 
   if (onlyCSS) return css;
 
-  return css
-    .then((value) =>
-      imports || value
-        ? `[[module CSS tailwikicss]]
-${imports ? `/* import ${imports.join(" ")} */${value ? "\n" : ""}` : ""}${value}
+  css =
+    imports || css
+      ? `[[module CSS tailwikicss]]
+${imports ? `/* import ${imports.join(" ")} */${css ? "\n" : ""}` : ""}${css}
 [[/module]]`
-        : "",
-    )
-    .then((value) =>
-      TAILWIKICSS.test(source)
-        ? source.replace(TAILWIKICSS, value)
-        : value + (value ? "\n\n" : "") + source,
-    );
+      : "";
+
+  css = TAILWIKICSS.test(source)
+    ? source.replace(TAILWIKICSS, css)
+    : css + (css ? "\n\n" : "") + source;
+
+  return css;
 }
 
 export async function build(
