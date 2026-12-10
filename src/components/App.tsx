@@ -24,7 +24,11 @@ export default function App() {
     localStorage.setItem("only-css", onlyCSS ? "1" : "");
     localStorage.setItem("styles", JSON.stringify(styles));
     const timer = setTimeout(async () => {
-      setOutput(await build(input, minifyCSS, onlyCSS, styles));
+      setOutput(
+        await build(input, minifyCSS, onlyCSS, styles).catch(
+          (e: Error) => `${e.name}: ${e.message}`,
+        ),
+      );
     }, 100);
     return () => clearTimeout(timer);
   }, [input, minifyCSS, onlyCSS, styles]);

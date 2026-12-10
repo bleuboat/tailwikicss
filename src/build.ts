@@ -49,7 +49,7 @@ async function buildOne(
 
   const builder = await builderPromise;
 
-  let css = toCSS(builder.build([...classes])).replace(":root, :host", ":root");
+  let css = toCSS(builder.build([...classes])).replaceAll(":root, :host", ":root");
 
   if (minifyCSS) css = minify(css);
 
@@ -80,7 +80,7 @@ export async function build(
   const contents = input.split("\n====\n");
   const compiled = await Promise.all(
     contents.map((source) => buildOne(source, minifyCSS, onlyCSS, styles)),
-  ).catch((e: Error) => [`${e.name}: ${e.message}`]);
+  );
   const output = compiled.join("\n====\n");
   if (onlyCSS || styles.length === 0) return output;
   return `${output}
