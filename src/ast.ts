@@ -1,3 +1,6 @@
+// Adapted from Tailwind CSS (MIT) — https://github.com/tailwindlabs/tailwindcss
+// Copyright (c) Tailwind Labs, Inc.
+
 const BACKSLASH = 0x5c;
 const SLASH = 0x2f;
 const ASTERISK = 0x2a;

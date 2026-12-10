@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview",
+    "start": "vite preview",
     "format": "oxfmt",
     "lint": "oxlint",
     "type": "tsc -b",

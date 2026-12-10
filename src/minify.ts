@@ -1,3 +1,6 @@
+// Adapted from Minimaz Monorepo (MIT) — https://github.com/zellerindustries/minimaz-monorepo
+// Copyright (c) 2025 Hans Zeller (info@zellerindustries.com)
+
 const noSpaceChars = "{}+>~;:,!";
 const WhiteSpaceChars = " \t\n\r\f";
 

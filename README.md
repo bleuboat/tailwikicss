@@ -1,35 +1,16 @@
-# React + TypeScript + Vite
+# tailwikicss
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+一个适用于 Wikidot 的 [Tailwind CSS](https://tailwindcss.com/) 编译器。
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+git clone https://github.com/bleuboat/tailwikicss.git
+cd tailwikicss
+pnpm install
+pnpm build
+pnpm start
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+本项目以 [MIT License](./LICENSE) 发布。部分代码改编自以下 MIT 协议项目：
+
+- [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) — Copyright (c) Tailwind Labs, Inc. (`src/ast.ts`)
+- [Minimaz Monorepo](https://github.com/zellerindustries/minimaz-monorepo) — Copyright (c) 2025 Hans Zeller (`src/minify.ts`)
